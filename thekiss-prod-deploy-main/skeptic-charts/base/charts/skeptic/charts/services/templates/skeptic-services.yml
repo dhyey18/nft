@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skeptic-services
+  labels:
+      app: skeptic-services
+spec:
+  replicas: {{ .Values.global.configs.skeptic.ha.services.replicas }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+        app: skeptic-services
+  template:
+    metadata:
+      labels:
+        app: skeptic-services
+    spec:
+      imagePullSecrets:
+        - name: registry-creds
+      containers:
+      - name: services
+        image: "{{ .Values.global.configs.skeptic.imageRegistry.registry }}/{{ .Values.imageName }}:{{ .Values.global.configs.skeptic.imageTags.skepticServices }}"
+        imagePullPolicy: {{ .Values.global.configs.skeptic.pullPolicy }}
+        env:
+        {{ if eq .Values.global.configs.skeptic.logOutputJson "true" }}
+        - name: LOG_PRETTY_JSON
+          value: 'true'
+        {{ end }}
+        {{ if eq .Values.global.configs.skeptic.logPrettyJson "true" }}
+        - name: LOG_PRETTY_JSON
+          value: 'true'
+        {{ end }}
+        {{ if eq .Values.global.configs.skeptic.disableRecaptcha "true" }}
+        - name: DISABLE_RECAPTCHA
+          value: 'true'
+        {{ end }}
+        - name: RECAPTCHA_PROJECT_ID
+          value: {{ .Values.global.configs.skeptic.recaptcha.projectId }}
+        - name: RECAPTCHA_SITE_KEY
+          value: {{ .Values.global.configs.skeptic.recaptcha.siteKey }}
+        - name: RECAPTCHA_CLIENT_EMAIL
+          value: {{ .Values.global.configs.skeptic.recaptcha.clientEmail }}
+        - name: RECAPTCHA_PRIVATE_KEY
+          value: {{ .Values.global.configs.skeptic.recaptcha.privateKey }}
+        {{ if eq .Values.global.configs.skeptic.disableDelayPerRequest "true" }}
+        - name: DISABLE_DELAY_PER_REQUEST
+          value: 'true'
+        {{ end }}
+        - name: CORS_AC_ALLOWED_ORIGIN
+          value: {{ join "," .Values.global.configs.skeptic.hosts.corsUiOrigins }}
+        - name: CORS_AC_ALLOWED_METHODS
+          value: "GET, POST, PUT, DELETE, OPTIONS"
+        - name: CORS_AC_ALLOWED_HEADERS
+          value: "Origin, Content-Type, Accept, X-Skeptic-Token"
+        - name: CORS_AC_ALLOW_CREDS
+          value: "true"
+        - name: NODE_ENV
+          value: development
+        - name: REDIS_HOST
+          value: redis-service
+        - name: SKEPTIC_SERVICES_BASE_URL
+          value: /skeptic/v1
+        - name: MONGO_DB_CONNECTION_URI
+          value: "mongodb://{{ .Values.global.configs.skeptic.db.user }}:{{ .Values.global.configs.skeptic.db.password }}@mongo/?maxPoolSize=20&w=majority"
+        - name: MONGO_DB_DATABASE_NAME
+          value: {{ .Values.global.configs.skeptic.db.name }}
+        - name: SES_ACCESS_KEY_ID
+          value: {{ .Values.global.configs.skeptic.ses.accessKeyId }}
+        - name: SES_SECRET_ACCESS_KEY
+          value: {{ .Values.global.configs.skeptic.ses.secretAccessKey }}
+        - name: SES_REGION
+          value: {{ .Values.global.configs.skeptic.ses.region }}
+        - name: INFURA_PROJECT_ID
+          value: {{ .Values.global.configs.skeptic.infuraProjectId }}
+        - name: MORALIS_API_URL
+          value: {{ .Values.global.configs.skeptic.moralisApiUrl }}
+        - name: MORALIS_API_KEY
+          value: {{ .Values.global.configs.skeptic.moralisApiKey }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: skeptic-services-service
+spec:
+  selector:
+    app: skeptic-services
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080

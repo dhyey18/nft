@@ -1,0 +1,12 @@
+[submodule "xcite"]
+	path = ite/xcite
+	url = git@gitlab.com:qomet/lattice/xcite.git
+[submodule "ite/xcite"]
+	path = ite/xcite
+	url = git@gitlab.metapolitan.io:qomet/lattice/xcite.git
+[submodule "test/facets/_agora/match-algo-scenarios"]
+	path = test/facets/_agora/match-algo-scenarios
+	url = git@gitlab.metapolitan.io:qomet/agora/matching-algo-scenarios.git
+[submodule "go"]
+	path = go
+	url = git@gitlab.metapolitan.io:qomet/contracts-go-bindings.git

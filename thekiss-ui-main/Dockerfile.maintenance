@@ -1,0 +1,6 @@
+FROM nginx
+
+RUN rm -rf /usr/share/nginx/html/*
+
+COPY ./public/503/index.html /usr/share/nginx/html/
+COPY ./public/assets /usr/share/nginx/html/assets

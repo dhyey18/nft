@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pgsql-configmap
+  labels:
+    app: pgsql
+data:
+  POSTGRES_DB: "{{ .Values.global.configs.thekiss.db.name }}"
+  POSTGRES_USER: "{{ .Values.global.configs.thekiss.db.user }}"
+  POSTGRES_PASSWORD: "{{ .Values.global.configs.thekiss.db.password }}"

@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  build-and-push:
+    machine:
+      image: ubuntu-2004:202111-02
+    resource_class: large
+    environment:
+      CI: true
+      DOCKERHUB_PASSWORD: aaaaaaaaaaaaaaaaaaaa
+    steps:
+      - checkout
+      - run: |
+          echo $DOCKERHUB_PASSWORD | docker login --username arteqio --password-stdin
+          git submodule update --init
+          make build
+          make push
+
+workflows:
+  build-and-push:
+    jobs:
+      - build-and-push

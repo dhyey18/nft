@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 5px;
+  background-color: #cacaca;
+  border-radius: 50em;
+  box-sizing: border-box;
+}
+/* Track */
+
+.generated-content ol ol ol {
+  list-style-type: lower-alpha; /* Third level ordered lists use lowercase alphabetical indicators */
+  list-style-position: inside;
+}
+.generated-content ol ol ol ol {
+  list-style-type: lower-roman; /* Third level ordered lists use lowercase alphabetical indicators */
+  list-style-position: inside;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 50em;
+  box-sizing: border-box;
+}
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  width: 10px;
+  box-sizing: border-box;
+}
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+  box-sizing: border-box;
+}
+.unzerUI.input {
+  width: 100%;
+}
+
+.grecaptcha-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  width: 70px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  left: 4px !important;
+  visibility: hidden;
+  animation-name: fade-in;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+.grecaptcha-badge:hover {
+  width: 256px !important;
+}
+.unzerSandboxNotify {
+  display: none !important;
+}

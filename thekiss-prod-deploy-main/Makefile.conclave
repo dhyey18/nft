@@ -1,0 +1,60 @@
+NAMESPACE ?= conclave
+
+AWS ?= aws
+HELM ?= helm
+K9S ?= k9s
+KUBECTL ?= kubectl
+KUBECONFIG ?= ${PWD}/.kubeconfig
+CONFIG ?= --kubeconfig ${KUBECONFIG}
+
+CONCLAVE_TAG=thekiss
+
+###############################################################################
+
+.PHONY: default
+default:
+	echo "[ERROR] don't use this make file directly"
+
+.PHONY: create-ns
+create-ns:
+	${KUBECTL} create namespace ${NAMESPACE} ${CONFIG}
+
+.PHONY: delete-ns
+delete-ns:
+	${KUBECTL} delete namespace ${NAMESPACE} ${CONFIG}
+
+.PHONY: k9s
+k9s: kubeconfig
+	${K9S} --kubeconfig ${KUBECONFIG} -n ${NAMESPACE}
+
+delete-registry-creds: kubeconfig
+	${KUBECTL} delete secret registry-creds ${CONFIG} --namespace ${NAMESPACE}
+
+create-registry-creds: kubeconfig
+	${KUBECTL} create secret generic registry-creds \
+		--from-file=.dockerconfigjson=${HOME}/.docker/config.json \
+		--type=kubernetes.io/dockerconfigjson \
+		${CONFIG} \
+		--namespace ${NAMESPACE}
+
+################################################################################################
+
+.PHONY: kubeconfig
+kubeconfig:
+	${AWS} eks \
+		--profile ${CONFIG_PROFILE} \
+		--region ${REGION} \
+		update-kubeconfig \
+		--name ${CLUSTER} \
+		${CONFIG}
+
+.PHONY: deploy
+deploy: kubeconfig
+	${HELM} upgrade -i ${NAMESPACE} \
+		--set global.clusterName=${CLUSTER} \
+		--set global.namespace=${NAMESPACE} \
+		--set global.configs.conclave.imageTag=${CONCLAVE_TAG} \
+		--namespace ${NAMESPACE} \
+		${CONFIG} \
+		-f ./configs/prod.yaml \
+		./conclave-charts/base/

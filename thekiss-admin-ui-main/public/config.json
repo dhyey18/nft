@@ -1,0 +1,10 @@
+{
+  "chain": "ethereum",
+  "network": "sepolia",
+  "skepticServicesURL": "http://localhost:8080/skeptic/v1",
+  "servicesURL": "http://localhost:8081/arteq/thekiss/v1",
+  "artDropContract": "0xbaE9aEd31208c52B1a3bE6752880C9407b3cdADC",
+  "operationMode": "local",
+  "rcSiteKey": "6LfJSDceAAAAAPLNlczwZMQbOXbATkOZiW0u0GA3",
+  "unzerPublicKey": ""
+}

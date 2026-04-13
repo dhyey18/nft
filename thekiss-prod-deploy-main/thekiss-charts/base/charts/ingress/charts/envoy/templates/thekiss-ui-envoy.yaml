@@ -1,0 +1,79 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thekiss-ui-envoy-service
+spec:
+  ports:
+    - port: 80
+      name: http
+      targetPort: 80
+      nodePort: {{ .Values.global.configs.thekiss.ingress.theKissUi.nodePort }}
+      protocol: TCP
+  selector:
+    app: thekiss-ui-envoy
+  type: NodePort
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: thekiss-ui-envoy
+  name: thekiss-ui-envoy
+spec:
+  replicas: {{ .Values.global.configs.thekiss.ha.envoy.replicas }}
+  selector:
+    matchLabels:
+      app: thekiss-ui-envoy
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8002"
+        prometheus.io/path: "/stats/prometheus"
+      labels:
+        app: thekiss-ui-envoy
+    spec:
+      containers:
+      - name: envoy
+        command:
+        - envoy
+        args:
+        - -c
+        - /config/envoy.json
+        - --service-cluster $(ENVOY_NAMESPACE)
+        - --service-node $(ENVOY_POD_NAME)
+        - --log-level info
+        image: "{{ .Values.imageName }}:{{ .Values.imageTag }}"
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ENVOY_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: ENVOY_POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        volumeMounts:
+        - name: thekiss-ui-envoy-config
+          mountPath: /config/envoy.json
+          subPath: envoy.json
+          readOnly: true
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 9001
+          initialDelaySeconds: 3
+          periodSeconds: 4
+      volumes:
+      - name: thekiss-ui-envoy-config
+        configMap:
+          name: thekiss-ui-envoy-configmap

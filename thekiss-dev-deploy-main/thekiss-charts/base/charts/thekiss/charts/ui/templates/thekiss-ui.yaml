@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thekiss-ui
+  labels:
+    app: thekiss-ui
+spec:
+  replicas: {{ .Values.global.configs.thekiss.ha.ui.replicas }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: thekiss-ui
+  template:
+    metadata:
+      labels:
+        app: thekiss-ui
+    spec:
+      imagePullSecrets:
+        - name: registry-creds
+      containers:
+      - name: thekiss-ui
+        image: "{{ .Values.global.configs.thekiss.imageRegistry.registry }}/{{ .Values.imageName }}:{{ .Values.global.configs.thekiss.imageTags.theKissUi }}"
+        imagePullPolicy: {{ .Values.global.configs.thekiss.pullPolicy }}
+        volumeMounts:
+        - name: thekiss-ui-config
+          mountPath: /usr/share/nginx/html/config.json
+          subPath: config.json
+          readOnly: true
+      volumes:
+      - name: thekiss-ui-config
+        configMap:
+          name: thekiss-ui-configmap
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thekiss-ui-service
+spec:
+  selector:
+    app: thekiss-ui
+  ports:
+  - protocol: TCP
+    port:  8080
+    targetPort: 80

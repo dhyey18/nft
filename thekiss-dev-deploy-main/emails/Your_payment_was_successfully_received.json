@@ -1,0 +1,8 @@
+{
+  "Template": {
+    "TemplateName": "YourPaymentWasSuccessfullyReceived",
+    "SubjectPart": "Your payment was successfully received",
+    "HtmlPart": "###HTML###",
+    "TextPart": "Your payment was successfully received. \r\n Thank you for your purchase, we will mint your unique \"The Kiss\" NFT and will send you an update as soon it has been distributed to your wallet. \r\n Belvedere + arteQ"
+  }
+}

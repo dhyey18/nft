@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GNU General Public License v3.0
+
+pragma solidity 0.8.20;
+
+import "./IarteQTaskFinalizer.sol";
+
+/// @title The interface of the admin contract controlling all other artèQ smart contracts
+interface IarteQAdmin is IarteQTaskFinalizer {
+
+    event TaskCreated(address creatorAdmin, uint256 taskId, string detailsURI);
+    event TaskApproved(address approverAdmin, uint256 taskId);
+    event TaskApprovalCancelled(address cancellerAdmin, uint256 taskId);
+    event FinalizerAdded(address granter, address newFinalizer);
+    event FinalizerRemoved(address revoker, address removedFinalizer);
+    event AdminAdded(address granter, address newAdmin);
+    event AdminReplaced(address replacer, address removedAdmin, address replacedAdmin);
+    event AdminRemoved(address revoker, address removedAdmin);
+    event NewMinRequiredNrOfApprovalsSet(address setter, uint minRequiredNrOfApprovals);
+
+    function minNrOfAdmins() external view returns (uint);
+    function maxNrOfAdmins() external view returns (uint);
+    function nrOfAdmins() external view returns (uint);
+    function minRequiredNrOfApprovals() external view returns (uint);
+
+    function isFinalizer(address account) external view returns (bool);
+    function addFinalizer(uint256 taskId, address toBeAdded) external;
+    function removeFinalizer(uint256 taskId, address toBeRemoved) external;
+
+    function createTask(string memory detailsURI) external;
+    function taskURI(uint256 taskId) external view returns (string memory);
+    function approveTask(uint256 taskId) external;
+    function cancelTaskApproval(uint256 taskId) external;
+    function nrOfApprovals(uint256 taskId) external view returns (uint);
+
+    function isAdmin(address account) external view returns (bool);
+    function addAdmin(uint256 taskId, address toBeAdded) external;
+    function replaceAdmin(uint256 taskId, address toBeRemoved, address toBeReplaced) external;
+    function removeAdmin(uint256 taskId, address toBeRemoved) external;
+    function setMinRequiredNrOfApprovals(uint256 taskId, uint newMinRequiredNrOfApprovals) external;
+}

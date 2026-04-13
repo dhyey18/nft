@@ -1,0 +1,30 @@
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: "{{ .Values.global.namespace }}-redis-pv"
+  labels:
+    type: local
+    app: redis
+spec:
+  storageClassName: manual
+  capacity:
+    storage: {{ .Values.global.configs.skeptic.redis.storage.capacity }}
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: "/mnt/{{ .Values.global.namespace }}/redis/data"
+
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "{{ .Values.global.namespace }}-redis-pv-claim"
+  labels:
+    app: redis
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: {{ .Values.global.configs.skeptic.redis.storage.capacity }}

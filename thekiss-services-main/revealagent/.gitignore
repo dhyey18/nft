@@ -1,0 +1,14 @@
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin
+.DS_Store
+.gobuild
+.gobuild-test
+.gopkg
+tmp
+.data

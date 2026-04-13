@@ -1,0 +1,6 @@
+imageName: thekiss-ui
+ui2:
+  imageName: thekiss-ui2
+maintenance:
+  imageName:
+    thekiss-ui-maintenance

@@ -1,0 +1,5 @@
+.kubeconfig
+get_helm.sh
+.DS_Store
+*.sql
+sqls

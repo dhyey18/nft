@@ -1,0 +1,7 @@
+module.exports = {
+  INSTAGRAM: 'INSTAGRAM',
+  TWITTER: 'TWITTER',
+  BEHANCE: 'BEHANCE',
+  FACEBOOK: 'FACEBOOK',
+  DISCORD: 'DISCORD',
+};

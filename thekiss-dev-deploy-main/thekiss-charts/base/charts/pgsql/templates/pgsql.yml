@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgsql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pgsql
+  template:
+    metadata:
+      labels:
+        app: pgsql
+    spec:
+      nodeSelector:
+        type: storage
+      containers:
+        - name: pgsql
+          image: postgres:12
+          imagePullPolicy: "IfNotPresent"
+          ports:
+            - containerPort: 5432
+          envFrom:
+            - configMapRef:
+                name: pgsql-configmap
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: pgsqldata
+      volumes:
+        - name: pgsqldata
+          persistentVolumeClaim:
+            claimName: "{{ .Values.global.namespace }}-pgsql-pv-claim"

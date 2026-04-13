@@ -1,0 +1,70 @@
+version: '3'
+services:
+  mongo:
+    image: mongo:4.0
+    volumes:
+      - ./tmp/data/mongo:/data/db
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root12345
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    links:
+      - mongo
+    depends_on:
+      mongo:
+        condition: service_started
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin12345
+      ME_CONFIG_MONGODB_URL: mongodb://root:root12345@mongo:27017/
+
+  redis:
+    image: redis:6.2.6
+    volumes:
+      - ./tmp/data/redis:/data
+    links:
+      - mongo
+
+  skeptic-services:
+    image: arteqio/node:latest
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_started
+      redis:
+        condition: service_started
+    ports:
+      - 8080:8080
+    environment:
+      # LOG_OUTPUT_JSON: true
+      LOG_PRETTY_JSON: true
+      DISABLE_RECAPTCHA: true
+      NODE_ENV: development
+      REDIS_HOST: redis
+      SKEPTIC_SERVICES_BASE_URL: /skeptic/v1
+      MONGO_DB_CONNECTION_URI: mongodb://root:root12345@mongo:27017/
+      MONGO_DB_DATABASE_NAME: skeptic
+      CORS_AC_ALLOWED_ORIGIN: 'http://localhost:3000,https://localhost:3000'
+      CORS_AC_ALLOWED_METHODS: 'GET, POST, OPTIONS'
+      CORS_AC_ALLOWED_HEADERS: 'Origin, Content-Type, Accept, X-Skeptic-Token'
+      CORS_AC_ALLOW_CREDS: true
+      SES_ACCESS_KEY_ID: AKIA4N3CLXI27OXCE35M
+      SES_SECRET_ACCESS_KEY: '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'
+      SES_REGION: eu-central-1
+      INFURA_PROJECT_ID: 4784dc2433044128b07d9a4bf480922a
+      MORALIS_API_URL: https://deep-index.moralis.io/api/v2
+      MORALIS_API_KEY: 'CzD8zGkIxD3y2Wn088vNVlCu38O6ESCGfJaqzLaMvJNLVtStahYY5TdFBuMqYDyw'
+    links:
+      - mongo
+    volumes:
+      - ./run.sh:/run.sh
+      - ../..:/src
+    working_dir: /src
+    command: /run.sh

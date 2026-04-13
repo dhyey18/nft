@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: thekiss-ui-configmap
+data:
+  config.json: |
+      {
+          "servicesURL": "https://{{ .Values.global.configs.thekiss.hosts.theKissServices }}/arteq/thekiss/v1",
+          "skepticServicesURL": "https://{{ .Values.global.configs.thekiss.hosts.skepticServices }}/skeptic/v1",
+          "chain": "{{ .Values.global.configs.thekiss.chain }}",
+          "network": "{{ .Values.global.configs.thekiss.network }}",
+          "operationMode": "{{ .Values.global.configs.thekiss.operationMode }}",
+          "rcSiteKey": "{{ .Values.global.configs.thekiss.recaptcha.siteKey }}",
+          "unzerPublicKey": "{{ .Values.global.configs.thekiss.unzer.publicKey }}",
+          "artDropContract": "{{ .Values.global.configs.thekiss.theKissContract }}",
+          "paymentAdapterContract": "{{ .Values.global.configs.thekiss.paymentAdapterContract }}"
+      }

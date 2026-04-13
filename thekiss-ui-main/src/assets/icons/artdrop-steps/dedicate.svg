@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 58 58">
+  <g id="Gruppe_273" data-name="Gruppe 273" transform="translate(-931 -1680)">
+    <path id="Icon_feather-heart" data-name="Icon feather-heart" d="M29.712,6.786a7.809,7.809,0,0,0-11.046,0l-1.5,1.5-1.5-1.5A7.811,7.811,0,1,0,4.611,17.832l1.5,1.5L17.162,30.382,28.207,19.336l1.5-1.5a7.809,7.809,0,0,0,0-11.046Z" transform="translate(942.838 1694.35)" fill="none" stroke="#c8ac64" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <g id="Ellipse_6" data-name="Ellipse 6" transform="translate(931 1680)" fill="none" stroke="#c8ac64" stroke-width="2">
+      <circle cx="29" cy="29" r="29" stroke="none"/>
+      <circle cx="29" cy="29" r="28" fill="none"/>
+    </g>
+  </g>
+</svg>

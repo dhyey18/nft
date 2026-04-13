@@ -1,0 +1,117 @@
+/** Used to define container behavior: width, position: fixed etc... **/
+
+.Toastify__toast-container {
+  width: max-content !important;
+  max-width: min(700px, 100vw);
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 200 !important;
+  pointer-events: auto !important;
+}
+
+/** Used to define the position of the ToastContainer **/
+.Toastify__toast-container--top-left {
+  /* top: var(--header-height) !important; */
+}
+.Toastify__toast-container--top-center {
+  /* top: var(--header-height) !important; */
+}
+.Toastify__toast-container--top-right {
+  /* top: var(--header-height) !important; */
+}
+.Toastify__toast-container--bottom-left {
+}
+.Toastify__toast-container--bottom-center {
+}
+.Toastify__toast-container--bottom-right {
+}
+
+/** Classes for the displayed toast **/
+.Toastify__toast {
+  position: relative;
+  padding: 0 !important;
+  height: 3rem;
+  font-family: "Roboto" !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  line-height: 110% !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  min-height: 3rem !important;
+  display: flex;
+  margin: 0 !important;
+}
+.Toastify__toast--rtl {
+}
+.Toastify__toast-body {
+  display: flex;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/** Used to position the icon **/
+.Toastify__toast-icon {
+  margin-right: 16px !important;
+  width: 40px !important;
+  flex-shrink: 0;
+}
+
+/** handle the notification color and the text color based on the theme **/
+.Toastify__toast-theme--dark {
+}
+.Toastify__toast-theme--light {
+}
+.Toastify__toast-theme--colored.Toastify__toast--default {
+  background-color: var(--primary-color) !important;
+  color: var(--background-color) !important;
+}
+.Toastify__toast-theme--colored.Toastify__toast--info {
+  background-color: var(--info-color) !important;
+  color: var(--text-color) !important;
+}
+.Toastify__toast-theme--colored.Toastify__toast--success {
+  background-color: var(--success-color) !important;
+  color: var(--background-color) !important;
+}
+.Toastify__toast-theme--colored.Toastify__toast--warning {
+  background-color: var(--warning-color) !important;
+  color: var(--background-color) !important;
+}
+.Toastify__toast-theme--colored.Toastify__toast--error {
+  background-color: var(--danger-color) !important;
+  color: var(--text-color) !important;
+}
+
+.Toastify__progress-bar {
+}
+.Toastify__progress-bar--rtl {
+}
+.Toastify__progress-bar-theme--light {
+}
+.Toastify__progress-bar-theme--dark {
+}
+.Toastify__progress-bar--info {
+}
+.Toastify__progress-bar--success {
+}
+.Toastify__progress-bar--warning {
+}
+.Toastify__progress-bar--error {
+}
+/** colored notifications share the same progress bar color **/
+.Toastify__progress-bar-theme--colored.Toastify__progress-bar--info,
+.Toastify__progress-bar-theme--colored.Toastify__progress-bar--success,
+.Toastify__progress-bar-theme--colored.Toastify__progress-bar--warning,
+.Toastify__progress-bar-theme--colored.Toastify__progress-bar--error {
+}
+
+/** Classes for the close button. Better use your own closeButton **/
+.Toastify__close-button {
+}
+.Toastify__close-button--default {
+}
+.Toastify__close-button > svg {
+}
+.Toastify__close-button:hover,
+.Toastify__close-button:focus {
+}

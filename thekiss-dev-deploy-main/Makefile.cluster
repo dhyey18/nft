@@ -1,0 +1,42 @@
+AWS ?= aws
+HELM ?= helm
+KUBECTL ?= kubectl
+KUBECONFIG ?= ${PWD}/.kubeconfig
+CONFIG ?= --kubeconfig ${KUBECONFIG}
+
+###############################################################################
+
+.PHONY: default
+default:
+	echo "[ERROR] don't use this make file directly. Use make.sh instead."
+
+.PHONY: kubeconfig
+kubeconfig:
+	${AWS} eks --profile ${CONFIG_PROFILE} --region ${REGION} update-kubeconfig --name ${CLUSTER} ${CONFIG}
+
+.PHONY: create
+create:
+	./provision-scripts/provision.sh createCluster
+
+.PHONY: delete
+delete:
+	./provision-scripts/provision.sh deleteCluster
+
+.PHONY: init
+init: kubeconfig
+	${HELM} ${CONFIG} upgrade \
+		-i cluster-resources \
+		--namespace default \
+		-f ./configs/dev.yaml \
+		./cluster-charts/
+	# Got from: https://medium.com/devops-dudes/running-the-latest-aws-load-balancer-controller-in-your-aws-eks-cluster-9d59cdc1db98
+	${HELM} repo add eks https://aws.github.io/eks-charts
+	${KUBECTL} ${CONFIG} \
+		apply -k "github.com/aws/eks-charts/stable/aws-load-balancer-controller//crds?ref=master"
+	${HELM} ${CONFIG} upgrade \
+		-i aws-load-balancer-controller \
+		eks/aws-load-balancer-controller \
+		-n kube-system \
+		--set clusterName=${CLUSTER} \
+		--set serviceAccount.create=false \
+		--set serviceAccount.name=alb-ingress-controller

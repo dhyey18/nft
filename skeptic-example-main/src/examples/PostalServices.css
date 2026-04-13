@@ -1,0 +1,41 @@
+.container {
+  background-color: #202020;
+  color: white;
+}
+body {
+  background-color: #202020;
+}
+select {
+  background-color: #202020;
+  color: white;
+}
+.address {
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+  padding: 15px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  position: relative;
+}
+select {
+  max-width: 100%;
+}
+
+.color-red {
+  color: maroon;
+}
+
+.right-panel {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.icon-btn {
+  border: 0;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+}

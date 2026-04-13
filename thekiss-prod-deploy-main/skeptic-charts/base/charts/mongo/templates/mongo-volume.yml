@@ -1,0 +1,48 @@
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: "{{ .Values.global.namespace }}-mongo-pv"
+  labels:
+{{ if eq .Values.global.configs.skeptic.cloudProvider "aws" }}
+    type: amazonEBS
+{{ else }}
+    type: local
+{{ end }}
+    app: mongo
+spec:
+{{ if eq .Values.global.configs.skeptic.cloudProvider "aws" }}
+  storageClassName: "{{ .Values.global.namespace }}-storage-class"
+{{ else }}
+  storageCgTgtlassName: manual
+{{ end }}
+  capacity:
+    storage: {{ .Values.global.configs.skeptic.db.storage.capacity }}
+  accessModes:
+    - ReadWriteOnce
+{{ if eq .Values.global.configs.skeptic.cloudProvider "aws" }}
+  awsElasticBlockStore:
+    volumeID: {{ .Values.global.configs.skeptic.db.storage.volumeID }}
+    fsType: ext4
+{{ else }}
+  hostPath:
+    path: "/mnt/{{ .Values.global.namespace }}/mongo/data"
+{{ end }}
+
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "{{ .Values.global.namespace }}-mongo-pv-claim"
+  labels:
+    app: mongo
+spec:
+{{ if eq .Values.global.configs.skeptic.cloudProvider "aws" }}
+  storageClassName: "{{ .Values.global.namespace }}-storage-class"
+{{ else }}
+  storageCgTgtlassName: manual
+{{ end }}
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.global.configs.skeptic.db.storage.capacity }}

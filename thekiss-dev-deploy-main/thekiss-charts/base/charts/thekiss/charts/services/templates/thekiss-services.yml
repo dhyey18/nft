@@ -1,0 +1,149 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thekiss-services
+  labels:
+      app: thekiss-services
+spec:
+  replicas: {{ .Values.global.configs.thekiss.ha.services.replicas }}
+  strategy:
+    type: {{ .Values.global.configs.thekiss.ha.services.strategyType }}
+    {{ if eq .Values.global.configs.thekiss.ha.services.strategyType "RollingUpdate" }}
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    {{ end }}
+  selector:
+    matchLabels:
+      app: thekiss-services
+  template:
+    metadata:
+      labels:
+        app: thekiss-services
+    spec:
+      imagePullSecrets:
+        - name: registry-creds
+      containers:
+      - name: reveal-agent
+        image: "{{ .Values.global.configs.thekiss.imageRegistry.registry }}/{{ .Values.revealAgentImageName }}:{{ .Values.global.configs.thekiss.imageTags.theKissRevealAgent }}"
+        imagePullPolicy: {{ .Values.global.configs.thekiss.pullPolicy }}
+        env:
+        - name: S3_ACCESS_KEY_ID
+          value: {{ .Values.global.configs.thekiss.s3.accessKeyId }}
+        - name: S3_SECRET_ACCESS_KEY
+          value: {{ .Values.global.configs.thekiss.s3.secretAccessKey }}
+        - name: S3_REGION
+          value: {{ .Values.global.configs.thekiss.s3.region }}
+      - name: thekiss-services
+        image: "{{ .Values.global.configs.thekiss.imageRegistry.registry }}/{{ .Values.imageName }}:{{ .Values.global.configs.thekiss.imageTags.theKissServices }}"
+        imagePullPolicy: {{ .Values.global.configs.thekiss.pullPolicy }}
+        env:
+        - name: LOG_LEVEL
+          value: {{ .Values.global.configs.thekiss.logLevel }}
+        - name: INFURA_PROJECT_ID
+          value: {{ .Values.global.configs.thekiss.infuraProjectId }}
+        - name: ETHERSCAN_API_KEY
+          value: {{ .Values.global.configs.thekiss.etherscanApiKey }}
+        - name: ART_DROP_CONTRACT
+          value: {{ .Values.global.configs.thekiss.theKissContract }}
+        - name: PAYMENT_ADAPTER_CONTRACT
+          value: {{ .Values.global.configs.thekiss.paymentAdapterContract }}
+        - name: UNZER_PUBLIC_KEY
+          value: {{ .Values.global.configs.thekiss.unzer.publicKey }}
+        - name: UNZER_PRIVATE_KEY
+          value: {{ .Values.global.configs.thekiss.unzer.privateKey }}
+        {{ if eq .Values.global.configs.thekiss.ignoreEmailVerification "true" }}
+        - name: IGNORE_EMAIL_VERIFICATION
+          value: 'true'
+        {{ end }}
+        {{ if eq .Values.global.configs.thekiss.disableRecaptcha "true" }}
+        - name: DISABLE_RECAPTCHA
+          value: 'true'
+        {{ end }}
+        - name: RECAPTCHA_PROJECT_ID
+          value: {{ .Values.global.configs.thekiss.recaptcha.projectId }}
+        - name: RECAPTCHA_SITE_KEY
+          value: {{ .Values.global.configs.thekiss.recaptcha.siteKey }}
+        - name: RECAPTCHA_CLIENT_EMAIL
+          value: {{ .Values.global.configs.thekiss.recaptcha.clientEmail }}
+        - name: RECAPTCHA_PRIVATE_KEY
+          value: {{ .Values.global.configs.thekiss.recaptcha.privateKey }}
+        - name: OPERATION_MODE
+        {{ if eq .Values.global.configs.thekiss.maintenanceOnlyUi "true" }}
+          value: "active"
+        {{ else }}
+          value: {{ .Values.global.configs.thekiss.operationMode }}
+        {{ end }}
+        - name: MAINTENANCE_WHITELISTED_DOMAINS
+          value: {{ .Values.global.configs.thekiss.maintenanceWhitelistedDomain }}
+        - name: CHAIN
+          value: {{ .Values.global.configs.thekiss.chain }}
+        - name: NETWORK
+          value: {{ .Values.global.configs.thekiss.network }}
+        - name: RPC_URL
+          value: {{ .Values.global.configs.thekiss.rpcUrl }}
+        - name: MOCK_BLOCKCHAIN
+          value: "{{ .Values.global.configs.thekiss.mockBlockchain }}"
+        - name: PGHOST
+          value: {{ .Values.global.configs.thekiss.db.host }}
+        - name: PGPORT
+          value: "{{ .Values.global.configs.thekiss.db.port }}"
+        - name: PGUSER
+          value: {{ .Values.global.configs.thekiss.db.user }}
+        - name: PGPASSWORD
+          value: {{ .Values.global.configs.thekiss.db.password }}
+        - name: PGDATABASE
+          value: {{ .Values.global.configs.thekiss.db.name }}
+        {{ if eq .Values.global.configs.thekiss.allowLocalhostOrigin "true" }}
+        - name: ALLOW_LOCALHOST_ORIGIN
+          value: "true"
+        {{ end }}
+        - name: CORS_AC_ALLOWED_ORIGIN
+          value: {{ concat .Values.global.configs.thekiss.hosts.theKissUi .Values.global.configs.thekiss.hosts.theKissUi2 .Values.global.configs.thekiss.hosts.theKissUiSearch .Values.global.configs.thekiss.hosts.theKissAdminUi | join "," }}
+        - name: CORS_AC_ALLOWED_METHODS
+          value: "GET, POST, PUT, DELETE, OPTIONS"
+        - name: CORS_AC_ALLOWED_HEADERS
+          value: "Origin, Content-Type, Accept, X-Skeptic-Token"
+        - name: CORS_AC_ALLOW_CREDS
+          value: "true"
+        - name: CMC_API_KEY
+          value: {{ .Values.global.configs.thekiss.cmcApiKey }}
+        - name: NODE_ENV
+          value: "development"
+        - name: SELF_RETURN_BASE_URL
+          value: "https://{{ .Values.global.configs.thekiss.hosts.theKissServices }}"
+        - name: UI_RETURN_BASE_URL
+        {{ if eq .Values.global.configs.thekiss.operationMode "maintenance" }}
+          value: "https://{{ .Values.global.configs.thekiss.maintenanceWhitelistedDomain }}"
+        {{ else }}
+          value: "https://{{ first .Values.global.configs.thekiss.hosts.theKissReturnBaseUi }}"
+        {{ end }}
+        - name: SKEPTIC_SERVICES_BASE_URL
+          value: "https://{{ .Values.global.configs.thekiss.hosts.skepticServices }}/skeptic/v1"
+        - name: SKEPTIC_APP_ORIGIN
+          value: {{ .Values.global.configs.thekiss.skeptic.appOrigin }}
+        - name: SES_ACCESS_KEY_ID
+          value: {{ .Values.global.configs.thekiss.ses.accessKeyId }}
+        - name: SES_SECRET_ACCESS_KEY
+          value: {{ .Values.global.configs.thekiss.ses.secretAccessKey }}
+        - name: SES_REGION
+          value: {{ .Values.global.configs.thekiss.ses.region }}
+        - name: S3_ACCESS_KEY_ID
+          value: {{ .Values.global.configs.thekiss.s3.accessKeyId }}
+        - name: S3_SECRET_ACCESS_KEY
+          value: {{ .Values.global.configs.thekiss.s3.secretAccessKey }}
+        - name: S3_REGION
+          value: {{ .Values.global.configs.thekiss.s3.region }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thekiss-services-service
+spec:
+  selector:
+    app: thekiss-services
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080

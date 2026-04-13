@@ -1,0 +1,108 @@
+@font-face {
+	font-family: "CocoSharp";
+	src: url("../assets/fonts/cocosharp/CocoSharpL-Bold.eot");
+	src: url("../assets/fonts/cocosharp/CocoSharpL-Bold.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/cocosharp/CocoSharpL-Bold.woff2") format("woff2"),
+		url("../assets/fonts/cocosharp/CocoSharpL-Bold.woff") format("woff"),
+		url("../assets/fonts/cocosharp/CocoSharpL-Bold.ttf") format("truetype"),
+		url("../assets/fonts/cocosharp/CocoSharpL-Bold.svg#CocoSharpL-Bold")
+			format("svg");
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "CocoSharp";
+	src: url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.eot");
+	src: url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.woff2")
+			format("woff2"),
+		url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.woff")
+			format("woff"),
+		url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.ttf")
+			format("truetype"),
+		url("../assets/fonts/cocosharp/CocoSharp-ExtraLight.svg#CocoSharp-ExtraLight")
+			format("svg");
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "CocoSharp";
+	src: url("../assets/fonts/cocosharp/CocoSharp-Regular.eot");
+	src: url("../assets/fonts/cocosharp/CocoSharp-Regular.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/cocosharp/CocoSharp-Regular.woff2") format("woff2"),
+		url("../assets/fonts/cocosharp/CocoSharp-Regular.woff") format("woff"),
+		url("../assets/fonts/cocosharp/CocoSharp-Regular.ttf")
+			format("truetype"),
+		url("../assets/fonts/cocosharp/CocoSharp-Regular.svg#CocoSharp-Regular")
+			format("svg");
+	font-weight: normal;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "CocoSharp";
+	src: url("../assets/fonts/cocosharp/CocoSharp-Light.eot");
+	src: url("../assets/fonts/cocosharp/CocoSharp-Light.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/cocosharp/CocoSharp-Light.woff2") format("woff2"),
+		url("../assets/fonts/cocosharp/CocoSharp-Light.woff") format("woff"),
+		url("../assets/fonts/cocosharp/CocoSharp-Light.ttf") format("truetype"),
+		url("../assets/fonts/cocosharp/CocoSharp-Light.svg#CocoSharp-Light")
+			format("svg");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "SofiaPro";
+	src: url("../assets/fonts/sofiapro/SofiaPro-Light.eot");
+	src: url("../assets/fonts/sofiapro/SofiaPro-Light.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/sofiapro/SofiaPro-Light.woff2") format("woff2"),
+		url("../assets/fonts/sofiapro/SofiaPro-Light.woff") format("woff"),
+		url("../assets/fonts/sofiapro/SofiaPro-Light.ttf") format("truetype"),
+		url("../assets/fonts/sofiapro/SofiaPro-Light.svg#SofiaPro-Light")
+			format("svg");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "SofiaPro";
+	src: url("../assets/fonts/sofiapro/SofiaProRegular.eot");
+	src: url("../assets/fonts/sofiapro/SofiaProRegular.eot?#iefix")
+			format("embedded-opentype"),
+		url("../assets/fonts/sofiapro/SofiaProRegular.woff2") format("woff2"),
+		url("../assets/fonts/sofiapro/SofiaProRegular.woff") format("woff"),
+		url("../assets/fonts/sofiapro/SofiaProRegular.ttf") format("truetype"),
+		url("../assets/fonts/sofiapro/SofiaProRegular.svg#SofiaProRegular")
+			format("svg");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+html,
+body,
+input,
+button {
+	font-family: CocoSharp, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		"Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+		"Helvetica Neue", sans-serif;
+}
+
+* {
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}

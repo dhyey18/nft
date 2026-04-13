@@ -1,0 +1,34 @@
+.nft-image-container {
+	width: 50%;
+	padding: 40px;
+	background-color: white;
+	overflow: auto;
+	height: 100%;
+}
+.nft-image-icon {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+}
+
+.nft-image-box {
+	width: 100%;
+	max-width: 80%;
+	margin: auto;
+}
+
+.image-container {
+	width: 100%;
+}
+
+.img {
+	width: 100%;
+	height: auto;
+}
+
+@media only screen and (max-width: 1440px) {
+	.nft-image-box {
+		width: 80%;
+	}
+}

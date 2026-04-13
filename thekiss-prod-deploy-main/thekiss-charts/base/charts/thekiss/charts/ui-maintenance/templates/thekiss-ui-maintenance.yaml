@@ -1,0 +1,39 @@
+{{ if eq .Values.global.configs.thekiss.operationMode "maintenance" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thekiss-ui-maintenance
+  labels:
+    app: thekiss-ui-maintenance
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: thekiss-ui-maintenance
+  template:
+    metadata:
+      labels:
+        app: thekiss-ui-maintenance
+    spec:
+      imagePullSecrets:
+        - name: registry-creds
+      containers:
+      - name: thekiss-ui-maintenance
+        image: "{{ .Values.global.configs.thekiss.imageRegistry.registry }}/{{ .Values.imageName }}:{{ .Values.global.configs.thekiss.imageTags.maintenance.theKissUi }}"
+        imagePullPolicy: {{ .Values.global.configs.thekiss.pullPolicy }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thekiss-ui-maintenance-service
+spec:
+  selector:
+    app: thekiss-ui-maintenance
+  ports:
+  - protocol: TCP
+    port:  8080
+    targetPort: 80
+{{ end }}

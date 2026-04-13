@@ -1,0 +1,238 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "adminContract",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "target",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "egw",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "egwPlanId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "pricePerToken",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "paymentCurrency",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "payout",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "fallback"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "payErc20",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "nrOfTokens",
+        "type": "uint256"
+      }
+    ],
+    "name": "generateTokenReservationQuote",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "generatedAt",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "amountMicroUSD",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "discountMicroUSD",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "amountCrypto",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "discountCrypto",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address",
+                "name": "aggregator",
+                "type": "address"
+              },
+              {
+                "internalType": "uint256",
+                "name": "aggregatorRoundId",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IElysiumV1.PaymentRequestQuote[]",
+            "name": "quotes",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "feeMicroUSD",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "feeCrypto",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalCrypto",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IElysiumV1.PaymentQuote",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getAdapterSettings",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "adminContract",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "target",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "egw",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "egwPlanId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "pricePerToken",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "paymentCurrency",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "payout",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "payErc20",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "nrOfTokens",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes",
+        "name": "",
+        "type": "bytes"
+      }
+    ],
+    "name": "reserveTokens",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "adminTaskId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "egw",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "egwPlanId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "pricePerToken",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "paymentCurrency",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "payout",
+        "type": "address"
+      }
+    ],
+    "name": "setAdapterSettings",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "receive"
+  }
+]

@@ -1,0 +1,32 @@
+FROM ubuntu:20.04
+
+RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+
+ENV DEBIAN_FRONTEND noninteractive
+
+RUN apt update
+RUN apt install -y curl
+RUN apt install -y build-essential libssl-dev
+RUN apt install -y libpng-dev
+RUN apt install -y pkg-config
+RUN apt install -y python
+RUN apt install -y python3
+RUN apt install -y iputils-ping
+RUN apt install -y net-tools
+RUN apt install -y git
+
+ENV NVM_DIR /usr/local/nvm
+ENV NODE_VERSION 14.18.1
+
+RUN mkdir $NVM_DIR
+RUN curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.39.1/install.sh | bash
+RUN source $NVM_DIR/nvm.sh \
+    && nvm install $NODE_VERSION \
+    && nvm alias default $NODE_VERSION \
+    && nvm use default
+
+ENV NODE_PATH $NVM_DIR/v$NODE_VERSION/lib/node_modules
+ENV PATH      $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
+
+RUN npm install --global yarn
+RUN npm install --global nodemon

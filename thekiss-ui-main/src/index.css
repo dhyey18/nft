@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "CocoSharp";
+  src: url("assets/fonts/cocosharp/CocoSharpL-Bold.eot");
+  src: url("assets/fonts/cocosharp/CocoSharpL-Bold.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/cocosharp/CocoSharpL-Bold.woff2") format("woff2"),
+    url("assets/fonts/cocosharp/CocoSharpL-Bold.woff") format("woff"),
+    url("assets/fonts/cocosharp/CocoSharpL-Bold.ttf") format("truetype"),
+    url("assets/fonts/cocosharp/CocoSharpL-Bold.svg#CocoSharpL-Bold")
+      format("svg");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CocoSharp";
+  src: url("assets/fonts/cocosharp/CocoSharp-ExtraLight.eot");
+  src: url("assets/fonts/cocosharp/CocoSharp-ExtraLight.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/cocosharp/CocoSharp-ExtraLight.woff2") format("woff2"),
+    url("assets/fonts/cocosharp/CocoSharp-ExtraLight.woff") format("woff"),
+    url("assets/fonts/cocosharp/CocoSharp-ExtraLight.ttf") format("truetype"),
+    url("assets/fonts/cocosharp/CocoSharp-ExtraLight.svg#CocoSharp-ExtraLight")
+      format("svg");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CocoSharp";
+  src: url("assets/fonts/cocosharp/CocoSharp-Regular.eot");
+  src: url("assets/fonts/cocosharp/CocoSharp-Regular.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/cocosharp/CocoSharp-Regular.woff2") format("woff2"),
+    url("assets/fonts/cocosharp/CocoSharp-Regular.woff") format("woff"),
+    url("assets/fonts/cocosharp/CocoSharp-Regular.ttf") format("truetype"),
+    url("assets/fonts/cocosharp/CocoSharp-Regular.svg#CocoSharp-Regular")
+      format("svg");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CocoSharp";
+  src: url("assets/fonts/cocosharp/CocoSharp-Light.eot");
+  src: url("assets/fonts/cocosharp/CocoSharp-Light.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/cocosharp/CocoSharp-Light.woff2") format("woff2"),
+    url("assets/fonts/cocosharp/CocoSharp-Light.woff") format("woff"),
+    url("assets/fonts/cocosharp/CocoSharp-Light.ttf") format("truetype"),
+    url("assets/fonts/cocosharp/CocoSharp-Light.svg#CocoSharp-Light")
+      format("svg");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SofiaPro";
+  src: url("assets/fonts/sofiapro/SofiaPro-Light.eot");
+  src: url("assets/fonts/sofiapro/SofiaPro-Light.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/sofiapro/SofiaPro-Light.woff2") format("woff2"),
+    url("assets/fonts/sofiapro/SofiaPro-Light.woff") format("woff"),
+    url("assets/fonts/sofiapro/SofiaPro-Light.ttf") format("truetype"),
+    url("assets/fonts/sofiapro/SofiaPro-Light.svg#SofiaPro-Light") format("svg");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SofiaPro";
+  src: url("assets/fonts/sofiapro/SofiaProRegular.eot");
+  src: url("assets/fonts/sofiapro/SofiaProRegular.eot?#iefix")
+      format("embedded-opentype"),
+    url("assets/fonts/sofiapro/SofiaProRegular.woff2") format("woff2"),
+    url("assets/fonts/sofiapro/SofiaProRegular.woff") format("woff"),
+    url("assets/fonts/sofiapro/SofiaProRegular.ttf") format("truetype"),
+    url("assets/fonts/sofiapro/SofiaProRegular.svg#SofiaProRegular")
+      format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  font-family: CocoSharp, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: black;
+}
+a {
+  text-decoration: none;
+}
+fieldset {
+  border: none;
+}
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  background-color: #cacaca;
+  border-radius: 50em;
+  box-sizing: border-box;
+}
+/* Track */
+
+::-webkit-scrollbar-track {
+  border-radius: 50em;
+  box-sizing: border-box;
+}
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  width: 10px;
+  box-sizing: border-box;
+}
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+}
+
+body {
+  position: relative;
+}
+.adroll_consent_container {
+  visibility: hidden;
+  pointer-events: none;
+}
+.grecaptcha-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  width: 70px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  left: 4px !important;
+  visibility: hidden;
+  animation-name: fade-in;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+@keyframes fade-in {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+.grecaptcha-badge:hover {
+  width: 256px !important;
+}
+
+input {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.reset-link {
+  color: inherit;
+}
+
+.unzerUI.input {
+  width: 100%;
+}
+
+.animate-rotate {
+  animation-name: rotate;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes tic-h {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+  100% {
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+}

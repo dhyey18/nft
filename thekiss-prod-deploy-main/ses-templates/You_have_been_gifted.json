@@ -1,0 +1,8 @@
+{
+  "Template": {
+    "TemplateName": "YouHaveBeenGiftedTheKiss",
+    "SubjectPart": "You have been gifted with more than just a kiss!",
+    "HtmlPart": "###HTML###",
+    "TextPart": "Someone special gifted you a \"The Kiss\" by Gustav Klimt NFT. Open your envelope to find out who dedicated their token to you. \r\n\r\n {{url}} \r\n\r\n Belvedere + arteQ"
+  }
+}

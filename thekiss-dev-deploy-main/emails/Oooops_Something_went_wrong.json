@@ -1,0 +1,8 @@
+{
+  "Template": {
+    "TemplateName": "SomethingWentWrongWithYourPayment",
+    "SubjectPart": "Ooops! Something went wrong with your payment!",
+    "HtmlPart": "###HTML###",
+    "TextPart": "Something went wrong with your payment! \r\n Your payment couldn't go through, please try again or change your payment method. In case this problem is occurring again, you can contact our support. \r\n Belvedere + arteQ"
+  }
+}

@@ -1,0 +1,9 @@
+[submodule "provision-scripts"]
+	path = provision-scripts
+	url = git@github.com:qomet-tech/provision-scripts.git
+[submodule "skeptic-charts"]
+	path = skeptic-charts
+	url = git@github.com:qomet-tech/skeptic-charts.git
+[submodule "thekiss-charts"]
+	path = thekiss-charts
+	url = git@github.com:arteq-io/thekiss-charts.git

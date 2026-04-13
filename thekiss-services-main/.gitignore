@@ -1,0 +1,7 @@
+build
+node_modules
+proto
+package-lock.json
+emails.csv
+out.csv
+.DS_Store

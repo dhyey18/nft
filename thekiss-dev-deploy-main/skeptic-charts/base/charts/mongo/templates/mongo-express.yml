@@ -1,0 +1,35 @@
+{{ if eq .Values.global.configs.skeptic.db.mongoExpress.enabled "on" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-express
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-express
+  template:
+    metadata:
+      labels:
+        app: mongo-express
+    spec:
+      containers:
+        - name: mongo-express
+          image: mongo-express
+          imagePullPolicy: "IfNotPresent"
+          ports:
+            - containerPort: 8081
+          env:
+            - name: ME_CONFIG_MONGODB_ADMINUSERNAME
+              value: {{ .Values.global.configs.skeptic.db.user }}
+            - name: ME_CONFIG_MONGODB_ADMINPASSWORD
+              value: {{ .Values.global.configs.skeptic.db.password }}
+            - name: ME_CONFIG_MONGODB_URL
+              value: "mongodb://{{ .Values.global.configs.skeptic.db.user }}:{{ .Values.global.configs.skeptic.db.password }}@mongo:27017/"
+{{ if eq .Values.global.configs.skeptic.db.mongoExpress.auth "on" }}
+            - name: ME_CONFIG_BASICAUTH_USERNAME
+              value: {{ .Values.global.configs.skeptic.db.mongoExpress.authUser }}
+            - name: ME_CONFIG_BASICAUTH_PASSWORD
+              value: {{ .Values.global.configs.skeptic.db.mongoExpress.authPassword }}
+{{ end }}
+{{ end }}

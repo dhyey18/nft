@@ -1,0 +1,15 @@
+{{ if eq .Values.global.configs.skeptic.db.mongoExpress.enabled "on" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-express-service
+  labels:
+    app: mongo-express-service
+spec:
+  type: ClusterIP
+  ports:
+   - port: 8081
+     targetPort: 8081
+  selector:
+   app: mongo-express
+{{ end }}

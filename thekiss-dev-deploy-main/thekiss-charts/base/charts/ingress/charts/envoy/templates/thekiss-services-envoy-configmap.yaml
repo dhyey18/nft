@@ -1,0 +1,166 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: thekiss-services-envoy-configmap
+data:
+  envoy.json: |
+   {
+        "admin": {
+            "access_log_path": "/dev/null",
+            "address": {
+                "socket_address": {
+                    "address": "0.0.0.0",
+                    "port_value": 9001
+                }
+            }
+        },
+        "static_resources": {
+            "listeners": [
+            {
+                "address": {
+                    "socket_address": {
+                       "address": "0.0.0.0",
+                       "port_value": 80
+                    }
+                },
+                "filter_chains": [
+                {
+                    "filters": [
+                    {
+                        "name": "envoy.http_connection_manager",
+                        "typed_config": {
+                            "@type": "type.googleapis.com/envoy.config.filter.network.http_connection_manager.v2.HttpConnectionManager",
+                            "stat_prefix": "ingress_http",
+                            "server_name": "arteqws",
+                            "route_config": {
+                                "name": "backend",
+                                "virtual_hosts": [
+                                {
+                                    "name": "service",
+                                    "domains": [ "{{ .Values.global.configs.thekiss.hosts.theKissServices }}" ],
+                                    "routes": [
+                                    {
+                                        "match": {
+                                          "prefix": "/arteq/thekiss/v1"
+                                        },
+                                        "route": {
+                                            "cluster": "cluster-services",
+                                            "timeout": "180s",
+                                            "idle_timeout": "180s"
+                                        },
+                                    },
+                                    ]
+                                },
+                                {
+                                    "name": "internal",
+                                    "domains": [ "*" ],
+                                    "routes": [
+                                    {
+                                        "match": { "prefix": "/ready" },
+                                        "route": {
+                                            "cluster": "service-stats"
+                                        },
+                                    },
+                                    {
+                                        "match": { "prefix": "/stats" },
+                                        "route": {
+                                            "cluster": "service-stats"
+                                        },
+                                    },
+                                    ]
+                                },
+                                ],
+                                "response_headers_to_remove": [ "x-envoy-upstream-service-time" ]
+                            },
+                            "http_filters": [
+                            {
+                                "name": "envoy.gzip"
+                            },
+                            {
+                                "name": "envoy.grpc_web"
+                            },
+                            {
+                                "name": "envoy.router"
+                            }
+                            ],
+                            "http_protocol_options": {
+                                "accept_http_10": true,
+                                "default_host_for_http_10": "localhost"
+                            },
+                            "access_log": [
+                            {
+                                "name": "envoy.file_access_log",
+                                "typed_config": {
+                                    "@type": "type.googleapis.com/envoy.config.accesslog.v2.FileAccessLog",
+                                    "path": "/dev/stdout"
+                                }
+                            }
+                            ],
+                            "use_remote_address": true,
+                            "request_timeout": "0s",
+                            "normalize_path": true,
+                            "preserve_external_request_id": true,
+                            "common_http_protocol_options": {
+                                "idle_timeout": "180s"
+                            }
+                        }
+                    }
+                    ],
+                }
+                ]
+            }
+            ],
+            "clusters": [
+            {
+                "name": "cluster-services",
+                "type": "STRICT_DNS",
+                "connect_timeout": "6s",
+                "lb_policy": "ROUND_ROBIN",
+                "load_assignment": {
+                    "cluster_name": "cluster-services",
+                    "endpoints": [
+                    {
+                        "lb_endpoints": [
+                        {
+                            "endpoint": {
+                                "address": {
+                                    "socket_address": {
+                                        "address": "thekiss-services-service",
+                                        "port_value": 8080
+                                    }
+                                }
+                            }
+                        }
+                        ]
+                    }
+                    ]
+                }
+            },
+            {
+                "name": "service-stats",
+                "type": "LOGICAL_DNS",
+                "connect_timeout": "0.250s",
+                "load_assignment": {
+                    "cluster_name": "service-stats",
+                    "endpoints": [
+                    {
+                        "lb_endpoints": [
+                        {
+                            "endpoint": {
+                                "address": {
+                                    "socket_address": {
+                                        "address": "127.0.0.1",
+                                        "port_value": 9001
+                                    }
+                                }
+                            }
+                        }
+                        ]
+                    }
+                    ]
+                },
+            }
+            ]
+        }
+    }
+

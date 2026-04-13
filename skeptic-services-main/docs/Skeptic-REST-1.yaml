@@ -1,0 +1,822 @@
+openapi: 3.0.0
+info:
+  version: "1"
+  title: artèQ Skeptic REST API
+  description: >-
+    Skeptic Engine provides three categories of services:
+      * Access Control
+        1. Can authentication web3 wallets and password credentials
+        2. Authorization is (app, role, action)-based
+        3. An authenticated session obtains a unique SSO token
+        4. Sign-up uses "Identity Store" sub-system to store the various information of the conneting user/wallet.
+      * Identity Store
+        1. Stores names, avatars, emails, mobiles, postal addresses, etc for a given identity
+        2. An idenitty is known either by a blockchain wallet address or a password credential
+        3. Multiple wallets can be "owned by"/"related to" a single identity
+        4. Each identity can have at most one password credentials entry
+        5. Query services on various fields of identities
+        6. Verification services for emails and mobile numbers
+      * App Registry
+        1. Any system trying to use Skeptic services is an app
+        2. Each app has a unique identifier
+        3. Each app has its own 'roles' and 'actions'
+        4. "Access Control" sub-system uses (app, role, action) to authorize an operation
+        5. Apps can be defined via the Admin UI
+servers:
+  - url: https://api.example.com/arteq/skeptic/v1
+
+      
+paths:
+  /now:
+    get:
+      summary: Returns UTC timestamp of 'now'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: timestamp
+  /ac/auth:
+    post:
+      summary: Authenticates a user
+      description: >-
+        Authenticates a user either by a pair of username and password or by verifying a signature generated using a web3 wallet. This method returns a unique SSO token which has a TTL of few hours for a certain App. This method must be called by an App therefore X-Skeptic-App-Id header must be present. The token is associated with the app and backend can find the origin app only by having the token.
+      operationId: "authenticate"
+      parameters:
+        - in: header
+          name: X-Skeptic-App-Id
+          schema:
+            type: string
+            format: uuid
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthRequest"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        '401':
+          description: Signature verification failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Destroys a session and invalidates the token
+      operationId: "logout"
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Always returns OK even in case of errors
+    get:
+      summary: Returns the session info for a token
+      operationId: "getSessionInfo"
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionInfo"
+  /ac/authx:
+    post:
+      summary: Authorizes a list of actions
+      description: >-
+        This path must be called from an app by a user who has already received a token. Therefore, X-Skeptic-Token header must be present. The app will be determined just by using the token. If only one action is specified, request will fail with 403 if the action is not allwoed.
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Action"
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorizeActionsResponse"
+        '403':
+          description: Access Denied, action is not allowed. Only when one single action is being checked.
+        '400':
+          description: Invalid request probably missing required headers or sending an empty body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        '401':
+          description: Invalid Token or App Id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /ids:
+    post:
+      summary: Queries the identities and return a list of them matching the given critera
+      operationId: 'queryIdentities'
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryIdentitiesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryIdentitiesResponse'
+    put:
+      summary: Updates an identity record identified by a username or a wallet address
+      operationId: 'updateIdentity'
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateIdentityRequest'
+      responses:
+        '200':
+          description: OK
+        '409':
+          description: Duplicate value (probably duplicate username)
+  /apps:
+    post:
+      summary: Queries the apps and return a list of them matching the given critera
+      operationId: 'queryApps'
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryAppsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryAppsResponse'
+    put:
+      summary: Updates an app record identified by its id
+      operationId: 'updateApp'
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAppRequest'
+      responses:
+        '200':
+          description: OK
+        '409':
+          description: Duplicate value
+        '400':
+          description: Invalid request probably missing required headers or sending an empty body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /apps/new:
+    post:
+      summary: Adds a new app
+      operationId: "addApp"
+      parameters:
+        - in: header
+          name: X-Skeptic-Token
+          schema:
+            type: string
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddAppRequest'
+      responses:
+        '200':
+          description: OK
+        '409':
+          description: Duplicate value
+        '400':
+          description: Invalid request probably missing required headers or sending an empty body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /settings:
+    post:
+      summary: Returns the settings for a pair of (identity, app).
+      description: >-
+        This method can only be called by an operator or admin. A regular user will receive this as part of session info.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetSettingsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+        '404':
+          description: If a settings cannot be found
+        '400':
+          description: Invalid request probably missing required headers or sending an empty body.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      summary: Upsert a new settings for a pair of (identity, app).
+      description: >-
+        A 'user' can modify a subset of fields (marketing related fields) for himself/herself but no for others. An 'operator' can set all fields for all identities.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertSettingsRequest'
+      responses:
+        '200':
+          description: OK
+        '409':
+          description: Duplicate value
+        '400':
+          description: Invalid request probably missing required headers or sending an empty body.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      
+  # forget password  
+  # roles
+  # email templates
+  # sms templates
+  # mass email send
+  # call app API
+  # balance of wallet in a network
+  # get wallets of an identity
+  # app interfaces
+
+components:
+  schemas:
+    HexString:
+      type: string
+      format: 'hex string starting with 0x'
+    Chain:
+      type: string
+      enum: [
+        ethereum,
+        polygon
+      ]
+    Network:
+      type: string
+      enum: [
+        mainnet,
+        rinkeby,
+        mumbai
+      ]
+    HyperLink:
+      type: object
+      properties:
+        title:
+          type: string
+          enum: [ # this list can be expanded
+            work,
+            blog,
+            forum,
+            personal
+          ]
+        link:
+          type: string
+          format: hyperlink
+    SocialMediaAccount:
+      type: object
+      properties:
+        title:
+          type: string
+          enum: [ # this list can be expanded
+            instagram,
+            twitter,
+            behance,
+            facebook,
+            discord
+          ]
+        link:
+          type: string
+          format: 'hyperlink or username'
+    FiatPrice:
+      type: object
+      required:
+      - value
+      - unit
+      properties:
+        value:
+          type: number
+          format: float
+        unit:
+          type: string
+          enum: [
+            usd,
+            eur
+          ]
+    CryptoPrice:
+      type: object
+      required:
+      - value
+      - format
+      - unit
+      properties:
+        value:
+          oneOf:
+            - type: integer
+            - type: string
+            - $ref: '#/components/schemas/HexString'
+        format:
+          type: string
+          enum: [ int, string, hex ]
+        unit:
+          type: string
+          enum: [
+            wei
+          ]
+    Role:
+      type: string
+      enum: [
+        user,
+        creator,
+        operator,
+        admin,
+        owner
+      ]
+    Action:
+      type: string
+      enum: [ # this list needs to be expanded
+        authenticate,
+        logout,
+        getSessionInfo,
+        sendForgotPasswordEmail,
+        changePassword,
+        sendEmailVerificationEmail,
+        verifyEmail,
+        sendMobileVerificationEmail,
+        verifyMobile,
+        queryIdentities,
+        updateIdentity,
+        queryApps,
+        addApp,
+        updateApp,
+        deleteApp,
+        setRole,# for a pair of (identity, app)
+        sendBatchEmails,
+      ]
+    CryptoAddress:
+      type: object
+      required:
+      - address
+      - chain
+      - type
+      properties:
+        address:
+          $ref: '#/components/schemas/HexString'
+        chain:
+          $ref: '#/components/schemas/Chain'
+        type:
+          type: string
+          enum: [ account, contract ]
+    CryptoBalance:
+      type: object
+      required:
+      - address
+      - network
+      - balance
+      properties:
+        address:
+          $ref: '#/components/schemas/CryptoAddress'
+        network:
+          $ref: '#/components/schemas/Network'
+        balance:
+          $ref: '#/components/schemas/CryptoPrice'
+        fiat:
+          $ref: '#/components/schemas/FiatPrice'
+        ex_rate: # required only if 'fiat' field is present
+          type: number
+          format: float
+    Identity:
+      type: object
+      properties:
+        username:
+          type: string
+        title:
+          type: string
+        first_name:
+          type: string
+        middle_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          type: string
+          format: phone
+        email:
+          type: string
+          format: email
+        email_verified:
+          type: boolean
+        mobile:
+          type: string
+          format: mobile
+        mobile_verified:
+          type: boolean
+        avatar:
+          $ref: '#/components/schemas/HyperLink'
+        bio:
+          type: string
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/HyperLink'
+        social_media_accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/SocialMediaAccount'
+        crypto_addresses:
+          type: array
+          items:
+            $ref: '#/components/schemas/CryptoAddress'
+        insert_ts:
+          type: integer
+          format: 'utc unix timestamp'
+        last_update_ts:
+          type: integer
+          format: 'utc unix timestamp'
+    App:
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - origin
+      - interfaces
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        vars:
+          $ref: '#/components/schemas/Map'
+        origin:
+          type: string
+          format: hyperlink
+        interfaces:
+          type: array
+          items:
+            type: object
+            required:
+            - base_path
+            - interface
+            properties:
+              base_path:
+                type: string
+                format: hyperlink
+              interface:
+                type: string
+                example: i_asset_drop
+        insert_ts:
+          type: integer
+          format: 'utc unix timestamp'
+        last_update_ts:
+          type: integer
+          format: 'utc unix timestamp'
+    Settings:
+      type: object
+      required:
+      - has_2fa_enabled
+      - email_marketing_allowed
+      - mobile_marketing_allowed
+      - suspended
+      - can_login
+      - can_set_role
+      - roles
+      properties:
+        has_2fa_enabled: # editable by the owner identity and operators
+          type: boolean
+        email_marketing_allowed: # editable by the owner identity
+          type: boolean
+        mobile_marketing_allowed: # editable by the owner identity
+          type: boolean
+        suspended: # editable by the operators and admins
+          type: boolean
+        can_login: # editable by the operators and admins
+          type: boolean
+        can_set_role: # editable by the operators and admins
+          type: boolean
+    SessionInfo:
+      type: object
+      description: >-
+        According to the used authentication method, one of the 'auth_username' or 'auth_crypto_address' is filled and returned.
+      required:
+      - crypto_addresses
+      - identity
+      - app
+      - settings
+      properties:
+        auth_username:
+          type: string
+        auth_crypto_address:
+          type: object
+          properties:
+            crypto_address:
+              $ref: '#/components/schemas/CryptoAddress'
+            network:
+              $ref: '#/components/schemas/Network'
+            balance:
+              $ref: '#/components/schemas/CryptoBalance'
+        app:
+          $ref: '#/components/schemas/App'
+        identity:
+          $ref: '#/components/schemas/Identity'
+        settings:
+          $ref: '#/components/schemas/Settings'
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+    Error:
+      type: object
+      required:
+      - error
+      - code
+      - message
+      properties:
+        error: # The value must be always true otherwise error is ignored
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+    AuthWalletRequest:
+      type: object
+      required:
+      - message
+      - signature
+      - crypto_address
+      - rc_token
+      - rc_action
+      properties:
+        message:
+          type: string
+          format: 'hex string starting with 0x'
+        signature:
+          type: string
+          format: 'hex string starting with 0x'
+        crypto_address:
+           $ref: '#/components/schemas/CryptoAddress' # CryptoAddress.type must be 'account'
+        network:
+          type: string
+          enum: [mainnet, rinkeby, mumbai]
+        rc_token:
+          type: string
+        rc_action:
+          type: string
+    AuthUsernamePasswordRequest:
+      type: object
+      required:
+      - username
+      - password_hash
+      - rc_token
+      - rc_action
+      properties:
+        username:
+          type: string
+        password_hash:
+          type: string
+        rc_token:
+          type: string
+        rc_action:
+          type: string
+    AuthRequest:
+        oneOf:
+          - $ref: '#/components/schemas/AuthWalletRequest'
+          - $ref: '#/components/schemas/AuthUsernamePasswordRequest'
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    AuthorizeActionsResponse:
+      type: object
+      required:
+      - session_info
+      - results
+      properties:
+        session_info:
+          $ref: '#/components/schemas/SessionInfo'
+        results:
+          type: array
+          items:
+            type: boolean
+    Map:
+      type: array
+      items:
+        type: object
+        required:
+        - key
+        - value
+        properties:
+          key:
+            type: string
+          value:
+            oneOf:
+              - type: number
+              - type: integer
+              - type: string
+              - type: object
+    Criteria:
+      type: array
+      items:
+        type: object
+        properties:
+          field:
+            type: string
+          value:
+            oneOf:
+              - type: number
+              - type: integer
+              - type: string
+    UpdateQuery:
+      type: object
+      properties:
+        values:
+          $ref: '#/components/schemas/Map'
+        criteria:
+          $ref: '#/components/schemas/Criteria'
+    SelectQuery:
+      type: object
+      required:
+      - projection
+      properties:
+        projection:
+          oneOf:
+            - type: string
+              enum: [ '*' ]
+            - type: array
+              items:
+                type: string # This includes all projectable fields
+        criteria:
+          $ref: '#/components/schemas/Criteria'
+        order_by:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string # This includes all orderable fields
+              mode:
+                type: string
+                enum: [ asc, desc ]
+        pagination:
+          type: object
+          properties:
+            limit:
+              type: integer
+            page:
+              type: integer
+    QueryIdentitiesRequest:
+      $ref: '#/components/schemas/SelectQuery'
+    QueryIdentitiesResponse:
+      type: object
+      required:
+      - total_count
+      - current_page
+      - records
+      properties:
+        total_count:
+          type: integer
+        current_page:
+          type: integer
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/Identity'
+    UpdateIdentityRequest:
+      type: object
+      properties:
+        target_crypto_address:
+          $ref: '#/components/schemas/CryptoAddress'
+        target_username:
+          type: string
+        update_query:
+          $ref: '#/components/schemas/UpdateQuery'
+    QueryAppsRequest:
+      $ref: '#/components/schemas/SelectQuery'
+    QueryAppsResponse:
+      type: object
+      required:
+      - total_count
+      - current_page
+      - records
+      properties:
+        total_count:
+          type: integer
+        current_page:
+          type: integer
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/App'
+    UpdateAppRequest:
+      type: object
+      properties:
+        target_app_id:
+          type: string
+          format: uuid
+        update_query:
+          $ref: '#/components/schemas/UpdateQuery'
+    AddAppRequest:
+      $ref: '#/components/schemas/App'
+    GetSettingsRequest:
+      type: object
+      properties:
+        target_app_id: # this must be ignored if the owner identity is requesting the update. sso token must determine the app.
+          type: string
+          format: uuid
+        target_crypto_address:
+          $ref: '#/components/schemas/CryptoAddress'
+        target_username:
+          type: string
+    UpsertSettingsRequest:
+      type: object
+      properties:
+        target_app_id: # this must be ignored if the owner identity is requesting the update. sso token must determine the app.
+          type: string
+          format: uuid
+        target_crypto_address:
+          $ref: '#/components/schemas/CryptoAddress'
+        target_username:
+          type: string
+        settings:
+          $ref: '#/components/schemas/Settings' # if initiated by the owner identity, some fields must be ignored

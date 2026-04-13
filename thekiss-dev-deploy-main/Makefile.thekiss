@@ -1,0 +1,91 @@
+NAMESPACE ?= thekiss
+
+AWS ?= aws
+HELM ?= helm
+K9S ?= k9s
+KUBECTL ?= kubectl
+KUBECONFIG ?= ${PWD}/.kubeconfig
+CONFIG ?= --kubeconfig ${KUBECONFIG}
+
+THEKISS_SERVICES_TAG=dev
+THEKISS_REVEAL_AGENT_TAG=634177fa2e0bf01348ff9057676aebc6e6a8492c
+THEKISS_UI_TAG=remove-asset-drop-tables
+THEKISS_UI2_TAG=dev
+THEKISS_UI_SEARCH_TAG=e602e2d817e940d40ca7da42f7425c83e64f34bc
+THEKISS_UI_MAINTENANCE_TAG=a9f972df18d9dfa5f73e8f831f4b4faa58010c28
+THEKISS_ADMIN_UI_TAG=dev
+
+###############################################################################
+
+.PHONY: default
+default:
+	echo "[ERROR] don't use this make file directly"
+
+.PHONY: create-ns
+create-ns:
+	${KUBECTL} create namespace ${NAMESPACE} ${CONFIG}
+
+.PHONY: delete-ns
+delete-ns:
+	${KUBECTL} delete namespace ${NAMESPACE} ${CONFIG}
+
+.PHONY: create-pgsql-volume
+create-pgsql-volume:
+	NAMESPACE=${NAMESPACE} \
+	VOLUME_SIZE=1 \
+	VOLUME_USAGE=pgsql \
+	./provision-scripts/provision.sh createVolume
+
+.PHONY: k9s
+k9s: kubeconfig
+	${K9S} --kubeconfig ${KUBECONFIG} -n ${NAMESPACE}
+
+delete-registry-creds: kubeconfig
+	${KUBECTL} delete secret registry-creds ${CONFIG} --namespace ${NAMESPACE}
+
+create-registry-creds: kubeconfig
+	${KUBECTL} create secret generic registry-creds \
+		--from-file=.dockerconfigjson=${HOME}/.docker/config.json \
+		--type=kubernetes.io/dockerconfigjson \
+		${CONFIG} \
+		--namespace ${NAMESPACE}
+
+################################################################################################
+
+.PHONY: kubeconfig
+kubeconfig:
+	${AWS} eks \
+		--profile ${CONFIG_PROFILE} \
+		--region ${REGION} \
+		update-kubeconfig \
+		--name ${CLUSTER} \
+		${CONFIG}
+
+.PHONY: deploy
+deploy: kubeconfig
+	${HELM} upgrade -i ${NAMESPACE} \
+		--set global.clusterName=${CLUSTER} \
+		--set global.namespace=${NAMESPACE} \
+		--set global.configs.thekiss.imageTags.theKissServices=${THEKISS_SERVICES_TAG} \
+		--set global.configs.thekiss.imageTags.theKissRevealAgent=${THEKISS_REVEAL_AGENT_TAG} \
+		--set global.configs.thekiss.imageTags.theKissUi=${THEKISS_UI_TAG} \
+		--set global.configs.thekiss.imageTags.theKissUi2=${THEKISS_UI2_TAG} \
+		--set global.configs.thekiss.imageTags.theKissUiSearch=${THEKISS_UI_SEARCH_TAG} \
+		--set global.configs.thekiss.imageTags.maintenance.theKissUi=${THEKISS_UI_MAINTENANCE_TAG} \
+		--set global.configs.thekiss.imageTags.theKissAdminUi=${THEKISS_ADMIN_UI_TAG} \
+		--namespace ${NAMESPACE} \
+		${CONFIG} \
+		-f ./configs/dev.yaml \
+		./thekiss-charts/base/
+
+.PHONY: backup
+backup: kubeconfig
+	./thekiss-charts/db/scripts/backup.sh \
+		${NAMESPACE} \
+		${KUBECONFIG} \
+		${CLUSTER}-${NAMESPACE}-pgsql-thekiss-backup-new \
+		${CLUSTER} \
+		thekiss_da \
+		${REGION} \
+		thekiss \
+		${CONFIG_PROFILE}

@@ -1,0 +1,15 @@
+[submodule "session-manager-deploy"]
+	path = session-manager-deploy
+	url = git@github.com:arteq-io/session-manager-deploy.git
+[submodule "thekiss-charts"]
+	path = thekiss-charts
+	url = git@github.com:arteq-io/thekiss-charts.git
+[submodule "skeptic-charts"]
+	path = skeptic-charts
+	url = git@github.com:qomet-tech/skeptic-charts.git
+[submodule "provision-scripts"]
+	path = provision-scripts
+	url = git@github.com:qomet-tech/provision-scripts.git
+[submodule "conclave-charts"]
+	path = conclave-charts
+	url = git@github.com:kamcpp/conclave-charts.git

@@ -1,0 +1,13 @@
+{{ if eq .Values.global.configs.thekiss.cloudProvider "aws" }}
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: thekiss-storage-class
+provisioner: kubernetes.io/aws-ebs
+parameters:
+  type: {{ .Values.global.configs.thekiss.db.storage.type }}
+reclaimPolicy: Retain
+mountOptions:
+  - debug
+volumeBindingMode: Immediate
+{{ end }}

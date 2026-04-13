@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thekiss-ui-search
+  labels:
+    app: thekiss-ui-search
+spec:
+  replicas: {{ .Values.global.configs.thekiss.ha.uiSearch.replicas }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: thekiss-ui-search
+  template:
+    metadata:
+      labels:
+        app: thekiss-ui-search
+    spec:
+      imagePullSecrets:
+        - name: registry-creds
+      containers:
+      - name: thekiss-ui-search
+        image: "{{ .Values.global.configs.thekiss.imageRegistry.registry }}/{{ .Values.imageName }}:{{ .Values.global.configs.thekiss.imageTags.theKissUiSearch }}"
+        imagePullPolicy: {{ .Values.global.configs.thekiss.pullPolicy }}
+        volumeMounts:
+        - name: thekiss-ui-search-config
+          mountPath: /usr/share/nginx/html/config.json
+          subPath: config.json
+          readOnly: true
+      volumes:
+      - name: thekiss-ui-search-config
+        configMap:
+          name: thekiss-ui-search-configmap
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: thekiss-ui-search-service
+spec:
+  selector:
+    app: thekiss-ui-search
+  ports:
+  - protocol: TCP
+    port:  8080
+    targetPort: 80

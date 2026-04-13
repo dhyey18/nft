@@ -1,0 +1,14 @@
+#!/bin/bash
+
+make create-arteq-email-verification
+make create-Email_verification
+make create-You_successfully_registered_to_our_whitelist
+make create-Your_payment_was_successfully_received
+make create-Your_payment_was_successfully_received_V2
+make create-Oooops_Something_went_wrong
+make create-Good_News
+make create-Buy_your_NFT_now
+make create-The_Kiss_Reminder
+make create-You_have_been_gifted
+make create-Happy_Valentines_Day
+make create-NEWSLETTER_Extraordinary_collection

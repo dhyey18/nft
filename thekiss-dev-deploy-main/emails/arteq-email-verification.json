@@ -1,0 +1,8 @@
+{
+  "Template": {
+    "TemplateName": "ArteQEmailVerification",
+    "SubjectPart": "Verify your email",
+    "HtmlPart": "###HTML###",
+    "TextPart": "PLEASE VERIFY YOUR EMAIL! \r\n \r\n In order to verify your email address, please copy the following code and paste/enter it in the proper field on the website. If you were not expecting this email, just ignore it. You are receiving this email because you have registered your wallet on one of the arteQ websites. \r\n\r\n The code is: {{code}} \r\n\r\n [arteQ]"
+  }
+}

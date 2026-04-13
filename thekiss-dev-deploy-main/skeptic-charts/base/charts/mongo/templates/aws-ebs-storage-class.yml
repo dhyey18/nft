@@ -1,0 +1,13 @@
+{{ if eq .Values.global.configs.skeptic.cloudProvider "aws" }}
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: skeptic-storage-class
+provisioner: kubernetes.io/aws-ebs
+parameters:
+  type: {{ .Values.global.configs.skeptic.db.storage.type }}
+reclaimPolicy: Retain
+mountOptions:
+  - debug
+volumeBindingMode: Immediate
+{{ end }}

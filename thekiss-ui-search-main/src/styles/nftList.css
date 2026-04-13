@@ -1,0 +1,144 @@
+.nft-list-container {
+	width: 50%;
+	background: linear-gradient(177deg, white, #ece9e6);
+	display: flex;
+	justify-content: center;
+	/* align-items: center; */
+	overflow: auto;
+	height: 100%;
+}
+
+.nft-list-content {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	/* justify-content: center; */
+	align-items: center;
+	/* height: 100vh; */
+	max-width: 70%;
+}
+
+.nft-btn-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 60px 0;
+}
+
+.nft-back-btn {
+	border: 1px solid #000;
+	border-radius: 15px;
+	width: 87px;
+	height: 30px;
+	color: black;
+	background-color: white;
+	cursor: pointer;
+}
+.nft-back-btn:hover {
+	background-color: black;
+	color: white;
+}
+
+.nft-home-btn {
+	border: 1px solid #c8ac64;
+	border-radius: 15px;
+	width: 87px;
+	height: 30px;
+	color: black;
+	background-color: white;
+	margin-right: 13px;
+	cursor: pointer;
+}
+
+.nft-home-btn:hover {
+	color: #c8ac64;
+}
+
+.nft-title {
+	font-weight: 300;
+	font-size: 82px;
+	color: #c8ac64;
+	margin-bottom: 22px;
+	text-align: center;
+}
+
+.nfts-container {
+	width: 100%;
+}
+
+.nft-detail-container {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	border: 1px solid #c8ac64;
+	margin-bottom: 8px;
+	height: 65px;
+	cursor: pointer;
+	color: #000;
+	padding: 0px 30px;
+}
+
+.nft-detail-container.active {
+	background-color: #c8ac64 !important;
+	color: white !important;
+}
+
+.nft-number {
+	font-weight: bold;
+	font-size: 17px;
+}
+.nft-id {
+	font-weight: bold;
+	font-size: 18px;
+	flex: 1;
+	padding: 0 24px;
+}
+
+.nft-btn {
+	font-weight: bold;
+	font-size: 15px;
+	background-color: transparent;
+	border: none;
+	outline: none;
+	padding: 8px 8px;
+	cursor: pointer;
+	border-radius: 4px;
+	color: inherit;
+}
+.nft-btn:hover {
+	background-color: #ece9e6;
+}
+
+.nft-detail-container.active > .nft-btn:hover {
+	background-color: unset !important;
+}
+
+@media only screen and (max-width: 1440px) {
+	.nft-title {
+		font-weight: 300;
+		font-size: 60px;
+		margin-bottom: 16px;
+	}
+	.nft-btn-container {
+		margin: 20px 0;
+	}
+
+	.nft-detail-container {
+		height: 55px;
+		max-width: 645px;
+		padding: 0 16px;
+	}
+	.nft-number {
+		font-size: 15px;
+	}
+	.nft-id {
+		font-size: 16px;
+	}
+
+	.nft-btn {
+		font-size: 13px;
+		padding: 8px 8px;
+	}
+}

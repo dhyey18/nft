@@ -1,0 +1,8 @@
+{
+  "Template": {
+    "TemplateName": "YourPaymentWasSuccessfullyReceivedV2",
+    "SubjectPart": "Your payment was successfully received!",
+    "HtmlPart": "###HTML###",
+    "TextPart": "Your payment was successfully received! \r\n \r\n First Name: {{firstName}} \r\n Last Name: {{lastName}} \r\n E-Mail Address: {{email}} \r\n Date: {{date}} \r\n Order Id: {{orderId}} \r\n Wallet Address: {{walletAddress}} \r\n Qty of purchased Tokens: {{nrTokens}} \r\n Price: {{price}} \r\n Payment Method: {{paymentMethod}} \r\n \r\n After February 14th, every purchase made between Saturday and Friday midnight will be dropped and revealed on the following Friday after the purchase and minting phase is completed. Please make sure to refresh your metadata and browser page at OpenSea to see your NFT. If the problem persists, please send us your wallet address, and let us know which payment method you used. \r\n \r\n Thank you for your purchase! \r\n \r\n Belvedere + arteQ"
+  }
+}

@@ -1,0 +1,4 @@
+.kubeconfig
+.DS_Store
+sqls
+*.swp
