@@ -1,7 +1,7 @@
 import React, { lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { Configs } from "./services/configs.ts";
-import "unfonts.css";
+import "./styles/fonts.css";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles/index.css";
 

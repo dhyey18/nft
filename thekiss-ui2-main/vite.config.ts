@@ -1,36 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import Unfonts from "unplugin-fonts/vite";
 import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    Unfonts({
-      custom: {
-        preload: true,
-        display: "swap",
-        families: {
-          Roboto: {
-            src: "./src/assets/fonts/Roboto*",
-            transform(font) {
-              if (font.basename === "Roboto-Bold") font.weight = 700;
-              if (font.basename === "Roboto-Regular") font.weight = 400;
-              return font;
-            },
-          },
-          Europa: {
-            src: "./src/assets/fonts/Europa*",
-            transform(font) {
-              if (font.basename === "Europa-Bold") font.weight = 700;
-
-              return font;
-            },
-          },
-        },
-      },
-    }),
   ],
   resolve: {
     alias: {
