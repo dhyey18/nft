@@ -172,6 +172,7 @@ const getPaymentQuote = async (address, nrDropsToPayFor) => {
     }
     getLogger().verbose('re-generating the quote ...');
   }
+  const contracts = getArtDropContracts();
   const paymentAdapterQuote = await onChainService.getPaymentAdapterQuote(
     contracts.paymentAdapter,
     '0x0000000000000000000000000000000000000000',
@@ -182,7 +183,7 @@ const getPaymentQuote = async (address, nrDropsToPayFor) => {
   const exchangeFeeMicroUSD = parseFloat(paymentAdapterQuote.exchange_fee_musd);
   const serviceFeeETH = 0;
   const quote = {
-    whitelisted_nr_tokens: whitelistedNrTokens,
+    whitelisted_nr_tokens: MAX_TOKENS_PER_WALLET,
     nr_drops_to_pay_for: nrDropsToPayFor,
     generated_at: now(),
     fiat_currency: 'EUR',
